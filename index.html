@@ -178,6 +178,22 @@ summary{color:var(--txt)}
 .cmpT td.hj{background:#f5f5f5;font-weight:700}.cmpT td.bom{color:#00AB48;font-weight:700}
 .cmpBtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 @media(max-width:640px){.cmpT{font-size:14px}.cmpT td{font-size:16px;padding:9px 4px}.cmpT td:first-child{font-size:13px}}
+
+#tabsM.modoSeg .tab{border:0;border-radius:0;padding:8px 12px;font:500 13px Poppins,sans-serif;background:#fff;color:var(--txt)}
+#tabsM.modoSeg .tab.on{background:var(--roxo);color:#fff}
+.secLinks{display:inline-flex;gap:14px;margin-left:4px}.lnk{background:none;border:0;padding:4px 0;font:500 13px Poppins,sans-serif;color:var(--txt2);text-decoration:underline;cursor:pointer}
+@media(max-width:700px){
+ header.topo{padding:40px 14px 4px;gap:8px 12px;flex-wrap:nowrap;align-items:flex-start}
+ header.topo .logoBr{height:38px;margin-top:2px}
+ header.topo .titulos{flex:1 1 auto}
+ header.topo h1{font-size:24px}.sub{font-size:13px}
+ header.topo .credito{display:none}
+ #tabsF{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -16px;padding:0 16px 4px}
+ #tabsF::-webkit-scrollbar{display:none}
+ #tabsF .tab{flex:none;white-space:nowrap}
+ #tabsF .det{display:none}
+ .linhaTabs{margin-top:10px}
+}
 </style>
 </head>
 <body>
@@ -190,10 +206,11 @@ summary{color:var(--txt)}
 </header>
 <main>
 <div class="linhaTabs">
-  <div class="tabs" id="tabsF"><button class="tab on" data-f="18">Formato 1 · 18 clubes · 37 datas</button><button class="tab" data-f="c">Formato 2 · 20 clubes · 34 datas</button><button class="tab" data-f="x">Hoje x formatos</button><button class="tab" data-f="k">Calendário 2027</button><button class="tab" data-f="h">Simule desde 2003</button></div>
-  <div class="tabs modo" id="tabsM"><button class="tab on" data-m="sim">Simulação</button><button class="tab" data-m="eu">Monte a sua</button></div>
+  <div class="tabs" id="tabsF"><button class="tab on" data-f="x">Hoje x formatos</button><button class="tab" data-f="18">Formato 1<span class="det"> · 18 clubes</span></button><button class="tab" data-f="c">Formato 2<span class="det"> · 20 clubes</span></button><button class="tab" data-f="k">Calendário 2027</button><button class="tab" data-f="h">Simule desde 2003</button></div>
+  
 </div>
 <div class="barra">
+  <span class="seg modoSeg" id="tabsM"><button class="tab on" data-m="sim">Simulação</button><button class="tab" data-m="eu">Monte a sua</button></span>
   <span id="ctlSim" style="display:contents">
     <button class="btn" id="rodar">Simular de novo</button>
     <span class="seg" id="op18"><button data-r="0" class="on">Tabela com a simulação</button><button data-r="1">Só os jogos reais</button></span>
@@ -210,8 +227,7 @@ summary{color:var(--txt)}
     <span class="seg" id="hFmt"><button data-v="oito" class="on">8 classificados: 1º x 8º</button><button data-v="seis">6 classificados: 1º e 2º folgam</button></span>
     <span class="seg" id="hTipo"><button data-v="unico" class="on">Jogos únicos</button><button data-v="iv">Ida e volta</button></span>
     <button class="btn" id="hCD">Decidir pelos jogos da 1ª fase</button>
-    <button class="btn sec" id="hSim">Simular o que falta</button>
-    <button class="btn sec" id="hLimpa">Limpar</button>
+    <span class="secLinks"><button class="lnk" id="hSim">Simular o que falta</button><button class="lnk" id="hLimpa">Limpar</button></span>
   </span>
   <span class="seg oculto" id="ctlK"><button data-k="hoje" class="on">Hoje (CBF) · 38 datas</button><button data-k="18">Formato 1 · 37 datas</button><button data-k="c">Formato 2 · 34 datas</button></span>
   <span class="miud" id="info"></span>
@@ -240,7 +256,7 @@ summary{color:var(--txt)}
   <div id="mc" class="miud">Calculando…</div>
 </section>
 <details id="detJogos"><summary id="detTit">Jogos simulados</summary><div id="jogos"></div></details>
-<details><summary>Como a simulação funciona</summary>
+<details id="detComo"><summary>Como a simulação funciona</summary>
 <ul class="nota">
 <li><b>Força dos times:</b> modelo de gols (Poisson) com ataque, defesa e mando de campo ajustados aos 380 jogos da Série A 2026. Mando vale ~0,4 gol: 1,53 gol por jogo em casa contra 1,13 fora.</li>
 <li><b>Os 6 da Série B</b> (Novorizontino, Juventude, Vila Nova, Fortaleza, Criciúma e Atlético-GO, os 6 primeiros da Série B 2026) recebem a força média que os 4 promovidos de 2026 tiveram na Série A (Coritiba, Athletico-PR, Chapecoense e Remo), ajustada pela pontuação de cada um na Série B.</li>
@@ -391,7 +407,7 @@ const esc=(c,t=22)=>`<img class="esc" src="esc/${slug(c)}.${EXT[c]||'png'}" alt=
 const curto={'Athletico-PR':'Athletico','Internacional':'Inter'};
 const nm=c=>curto[c]||c;
 const $=s=>document.querySelector(s);
-let formato=18,modo='sim',comClassicos=false,soReais=false,seed=Date.now()%100000;
+let formato='x',modo='sim',comClassicos=false,soReais=false,seed=Date.now()%100000;
 const ultSim={};const cacheMC={};
 const EU={18:null,24:null};
 const ZONAS={18:[[1,2,'#00AB48','1º e 2º: folga nas quartas · Libertadores'],[3,6,'#16DE37','3º ao 6º: quartas · Libertadores'],[7,14,'#cfcbd6','7º ao 14º: sem calendário após a 1ª fase'],[15,16,'#e88a1a','15º x 16º: duelo da queda'],[17,18,'#c2281e','17º e 18º: caem']],
@@ -470,7 +486,7 @@ function renderSim(){
     const listaSim=soReais?D.restantes18.map(([a,b,rd])=>`<div><span class="miud">${rd}ª</span> ${esc(a,18)}${nm(a)} <b>x</b> ${nm(b)}${esc(b,18)}</div>`).join(''):r.restantes.map(([a,b,x,y],k)=>`<div><span class="miud">${D.restantes18[k][2]}ª</span> ${esc(a,18)}${nm(a)} <b>${x} x ${y}</b> ${nm(b)}${esc(b,18)}</div>`).join('');
     const blocoSim=!D.restantes18.length?'':`<div class="bloco"><h2>${soReais?'Os':'Os'} ${D.restantes18.length} jogos ${soReais?'que faltam':'simulados'} entre os 18</h2><p class="miud" style="margin-top:-4px">Confrontos entre esses 18 clubes nas duas últimas rodadas do Brasileirão 2026 (37ª e 38ª), que ainda não aconteceram. ${soReais?'Ainda sem resultado.':'O placar é da simulação, não é real.'}</p><div class="rod">${listaSim}</div>
       <p class="miud"><b>Já completaram os 34 jogos reais (${completos.length}):</b> ${completos.join(', ')||'nenhum'}. <b>Têm jogos simulados (${D.A18.length-completos.length}):</b> ${D.A18.filter(t=>simC[t]).map(t=>`${t} (${simC[t]})`).join(', ')}.</p></div>`;
-    h+=`<div class="grid"><div><h2>${soReais?'Tabela real entre os 18 (sem '+esc('Remo',22)+esc('Chapecoense',22)+')':'1ª fase: 34 jogos entre os 18 (sem '+esc('Remo',22)+esc('Chapecoense',22)+')'}</h2>${htmlTabela(tab,18,simC)}<p class="miud">${soReais?'Só jogos já disputados.':'J inclui os jogos simulados.'} Coluna Sim.: quantos jogos de cada clube ${soReais?'ainda faltam':'foram simulados'}; ✓ = já completou os 34 jogos reais. Os jogos contra Remo e Chapecoense não contam.</p>${blocoSim}${blocoCal("18")}</div><div>
+    h+=`<div class="grid"><div><h2>${soReais?'Tabela real entre os 18 (sem '+esc('Remo',22)+esc('Chapecoense',22)+')':'1ª fase: os 34 jogos reais entre os 18 (sem '+esc('Remo',22)+esc('Chapecoense',22)+')'}</h2>${htmlTabela(tab,18,D.restantes18.length?simC:null)}<p class="miud">${D.restantes18.length?(soReais?'Só jogos já disputados.':'J inclui os jogos simulados.')+' Coluna Sim.: quantos jogos de cada clube '+(soReais?'ainda faltam':'foram simulados')+'; ✓ = já completou os 34 jogos reais.':'Os 34 jogos de cada clube são reais (Brasileirão 2026).'} Os jogos contra Remo e Chapecoense não contam.</p>${blocoSim}${blocoCal("18")}</div><div>
     <h2>Mata-mata do título · jogos únicos</h2><div class="chave">
     ${col('Quartas',folga(r.tab[0].clube,pos)+cartao(c.quartas[0].A,c.quartas[0].B,pos,c.quartas[0])+cartao(c.quartas[1].A,c.quartas[1].B,pos,c.quartas[1])+folga(r.tab[1].clube,pos))}
     ${col('Semifinais',c.semis.map(j=>cartao(j.A,j.B,pos,j)).join(''))}${col('Final',cartao(c.final[0].A,c.final[0].B,pos,c.final[0]))}</div>
@@ -739,7 +755,7 @@ document.querySelectorAll('#ctlK button').forEach(b=>b.onclick=()=>{calK=b.datas
 
 /* ---------------- controles ---------------- */
 function tudo(){
-  const XO=formato==='x';$('#cmpApp').classList.toggle('oculto',!XO);const MO=XO;$('#app').classList.toggle('oculto',MO);document.querySelector('.barra').classList.toggle('oculto',MO);
+  const XO=formato==='x';$('#cmpApp').classList.toggle('oculto',!XO);$('#detComo').classList.toggle('oculto',XO);const MO=XO;$('#app').classList.toggle('oculto',MO);document.querySelector('.barra').classList.toggle('oculto',MO);
   if(MO){['#tabsM','#detJogos'].forEach(x=>$(x).classList.add('oculto'));$('#mc').parentElement.classList.add('oculto');return}
   const K=formato==='k';$('#ctlK').classList.toggle('oculto',!K);
   if(K){['#tabsM','#ctlH','#op24','#op18','#ctlSim','#ctlEu','#detJogos'].forEach(x=>$(x).classList.add('oculto'));$('#mc').parentElement.classList.add('oculto');renderK();return}
@@ -769,7 +785,7 @@ segH('hFmt','fmt');segH('hTipo','tipo');
 $('#hSim').onclick=()=>{simulaH(HS.ano,HS.fmt,HS.tipo,HS.picks,criaRng(Math.floor(Math.random()*1e9)));renderH()};
 $('#hLimpa').onclick=()=>{HS.picks={};renderH()};
 $('#hCD').onclick=()=>{HS.picks={};decideCD(HS.ano,HS.fmt,HS.tipo,HS.picks);renderH()};
-tudo();renderMC();
+tudo();
 </script>
 
 </body>
