@@ -194,6 +194,52 @@ summary{color:var(--txt)}
  #tabsF .det{display:none}
  .linhaTabs{margin-top:10px}
 }
+
+/* calendário CBF 2027 (como no PDF) */
+.pdfLeg{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+.pdfLeg button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--linha);background:#fff;border-radius:999px;padding:4px 10px 4px 6px;font:500 12px Poppins;cursor:pointer;color:var(--txt)}
+.pdfLeg button i{width:14px;height:14px;border-radius:3px;display:inline-block;border:1px solid rgba(0,0,0,.12)}
+.pdfLeg button.on{border-color:var(--roxo);box-shadow:0 0 0 2px var(--roxo) inset;font-weight:700}
+.pdfLeg button.conf{border-color:#c2281e;color:#c2281e;font-weight:700}
+.pdfLeg button.conf.on{background:#c2281e;color:#fff;box-shadow:none}
+.pdfWrap{overflow-x:auto}
+table.pdf{border-collapse:collapse;width:100%;min-width:900px;table-layout:fixed;font-size:10px}
+table.pdf th{background:#e9e8ec;font:700 11px Poppins;padding:5px 2px;border:1px solid #c9c6cf;text-transform:uppercase;letter-spacing:.3px}
+table.pdf th.dia,table.pdf td.dia{width:52px;background:#f1f0f3;color:var(--txt2);font:600 10px Poppins;text-align:center;border:1px solid #d6d3db}
+table.pdf td{border:1px solid #d6d3db;vertical-align:top;padding:1px 2px 2px;height:30px;background:#fff;position:relative}
+table.pdf td.vazio{background:#dcdbe0}
+table.pdf td.fds{background:#fafafb}
+table.pdf td .n{font:700 10px Poppins;color:#141414;display:block;line-height:1.2}
+table.pdf td.b-fifa{background:#9dc3e6}table.pdf td.b-copa{background:#f9c9f5}
+table.pdf .c{display:block;border-radius:2px;padding:0 2px;margin-top:1px;font:700 9px/1.35 Poppins;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.c.bsa,.pdfLeg i.bsa{background:#3399ff;color:#fff}
+.c.cbr,.pdfLeg i.cbr{background:#ffc000;color:#141414}
+.c.lib,.pdfLeg i.lib{background:#fff;color:#7f7f7f;border:1px solid #bfbfbf}
+.c.csu,.pdfLeg i.csu{background:#fff;color:#141414;border:1px solid #141414}
+.c.rec,.pdfLeg i.rec{background:#fff;color:#141414;border:1px dashed #141414}
+.c.sup,.pdfLeg i.sup{background:#7030a0;color:#fff}
+.c.est,.pdfLeg i.est{background:#ff0000;color:#fff}
+.c.reg,.pdfLeg i.reg{background:#00b050;color:#fff}
+.c.int,.pdfLeg i.int{background:#9dc3e6;color:#141414;border:1px solid #6d9fd0}
+.c.inf,.pdfLeg i.inf{background:#a9d08e;color:#141414}
+.c.dat,.pdfLeg i.dat{background:#808080;color:#fff}
+.c.esc,.pdfLeg i.esc{background:#000;color:#fff}
+.c.copa{background:#f9c9f5;color:#141414;border:1px solid #e39be0}
+.pdfLeg i.fifa{background:#9dc3e6}.pdfLeg i.copa{background:#f9c9f5}.pdfLeg i.conf{background:#fff;border:2px solid #c2281e}
+table.pdf.sel td .c{opacity:.13}table.pdf.sel td.b-fifa,table.pdf.sel td.b-copa{background:#fff}
+table.pdf.sel td .c.vis{opacity:1}table.pdf.sel td.b-fifa.vis{background:#9dc3e6}table.pdf.sel td.b-copa.vis{background:#f9c9f5}
+table.pdf.sel td .n{color:#b9b6bf}table.pdf.sel td.vis .n,table.pdf.sel td:has(.c.vis) .n{color:#141414}
+table.pdf td.cf{outline:3px solid #c2281e;outline-offset:-3px}
+table.pdf.sel.selconf td.cf .c{opacity:1}
+table.pdf td[data-t]{cursor:pointer}
+.pdfRes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.pdfRes .card .dest{font-size:30px}
+@media(max-width:800px){.pdfRes{grid-template-columns:1fr}}
+.confLista{margin:8px 0 0;padding-left:18px;font-size:13px}.confLista li{margin:3px 0}
+/* aba Jogos memoráveis */
+#memoApp .memoTopo{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:14px 0 10px}
+#memoApp h2{margin:0}
+#memoFrame{width:100%;border:0;display:block;min-height:900px}
 </style>
 </head>
 <body>
@@ -206,7 +252,7 @@ summary{color:var(--txt)}
 </header>
 <main>
 <div class="linhaTabs">
-  <div class="tabs" id="tabsF"><button class="tab on" data-f="x">Hoje x formatos</button><button class="tab" data-f="18">Formato 1<span class="det"> · 18 clubes</span></button><button class="tab" data-f="c">Formato 2<span class="det"> · 20 clubes</span></button><button class="tab" data-f="k">Calendário 2027</button><button class="tab" data-f="h">Simule desde 2003</button></div>
+  <div class="tabs" id="tabsF"><button class="tab on" data-f="x">Hoje x formatos</button><button class="tab" data-f="18">Formato 1<span class="det"> · 18 clubes</span></button><button class="tab" data-f="c">Formato 2<span class="det"> · 20 clubes</span></button><button class="tab" data-f="k">Calendário 2027</button><button class="tab" data-f="h">Simule desde 2003</button><button class="tab" data-f="m">Jogos memoráveis</button></div>
   
 </div>
 <div class="barra">
@@ -229,10 +275,11 @@ summary{color:var(--txt)}
     <button class="btn" id="hCD">Decidir pelos jogos da 1ª fase</button>
     <span class="secLinks"><button class="lnk" id="hSim">Simular o que falta</button><button class="lnk" id="hLimpa">Limpar</button></span>
   </span>
-  <span class="seg oculto" id="ctlK"><button data-k="hoje" class="on">Hoje (CBF) · 38 datas</button><button data-k="18">Formato 1 · 37 datas</button><button data-k="c">Formato 2 · 34 datas</button></span>
+  <span class="seg oculto" id="ctlK"><button data-k="pdf" class="on">CBF 2027 completo</button><button data-k="hoje">Hoje (CBF) · 38 datas</button><button data-k="18">Formato 1 · 37 datas</button><button data-k="c">Formato 2 · 34 datas</button></span>
   <span class="miud" id="info"></span>
 </div>
 <div id="app"></div>
+<div id="memoApp" class="oculto"><div class="memoTopo"><h2>Jogos memoráveis desde 2003</h2><span class="miud">139 jogos de clubes brasileiros, de pontos corridos e de mata-mata. Monte o seu top-10 e gere a imagem. <a href="https://vcanedo88.github.io/jogos-memoraveis/" target="_blank" rel="noopener">Abrir em página própria ↗</a></span></div><iframe id="memoFrame" title="Jogos memoráveis desde 2003" loading="lazy"></iframe></div>
 <div id="cmpApp" class="oculto">
 <div class="cmpHead"><h2>Hoje x os dois formatos</h2><p>O que cada formato ganha e o que cada um custa. <b>Verde</b>: melhor proposta.</p></div>
 <div class="cmpWrap"><table class="cmpT">
@@ -720,7 +767,7 @@ function renderMC(){
 
 
 /* ---------------- CALENDÁRIO 2027 ---------------- */
-let calK='hoje';
+let calK='pdf';
 const CAT={bra:'Brasileirão',mm:'Brasileirão: mata-mata',quad:'Quadrangulares',cdb:'Copa do Brasil',conm:'Libertadores, Sul-Americana e Recopa',inter:'Copa Intercontinental da Fifa',fifa:'Data Fifa',copa:'Copa do Mundo feminina',est:'Estaduais e Supercopa',out:'Carnaval',alt:'Data alternativa do mata-mata'};
 const PRI=['mm','bra','cdb','conm','inter','fifa','copa','est','out','alt'];
 const MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
@@ -729,6 +776,7 @@ function abreCal(k){calK=k;document.querySelector('#tabsF .tab[data-f="k"]').cli
 function eventosDia(iso){return (CALK.f[calK][0][iso]||[]).concat(CALK.base[iso]||[])}
 function renderK(){
   $('#info').textContent='';document.querySelectorAll('#ctlK button').forEach(x=>x.classList.toggle('on',x.dataset.k===calK));
+  if(calK==='pdf'){renderPDF();return}
   const [ev,r]=CALK.f[calK];let h=`<h2>${r.titulo}</h2><div class="calRes">${r.linhas.map(l=>`<p>${l}</p>`).join('')}</div>`;
   h+=`<div class="calLeg">${PRI.filter(c=>c!=='alt'||Object.values(ev).some(a=>a.some(x=>x[0]==='alt'))).map(c=>`<span><i class="k-${c}"></i>${CAT[c]}</span>`).join('')}</div><div class="calM">`;
   for(let m=0;m<12;m++){
@@ -753,9 +801,66 @@ function renderK(){
 }
 document.querySelectorAll('#ctlK button').forEach(b=>b.onclick=()=>{calK=b.dataset.k;renderK()});
 
+/* ---------------- CALENDÁRIO CBF 2027 (como no PDF) ---------------- */
+const PDF={"ev":{"2027-01-27":[["bsa","BR 01","Brasileirão Série A: 1ª rodada"]],"2027-02-03":[["bsa","BR 02","Brasileirão Série A: 2ª rodada"]],"2027-02-10":[["bsa","BR 03","Brasileirão Série A: 3ª rodada"]],"2027-02-17":[["bsa","BR 04","Brasileirão Série A: 4ª rodada"],["lib","LIB F2 ida","Libertadores: fase 2, ida"],["rec","RECOPA ida","Recopa Sul-Americana: ida"]],"2027-03-10":[["bsa","BR 05","Brasileirão Série A: 5ª rodada"],["lib","LIB F3 volta","Libertadores: fase 3, volta"]],"2027-03-14":[["bsa","BR 06","Brasileirão Série A: 6ª rodada"]],"2027-03-21":[["bsa","BR 07","Brasileirão Série A: 7ª rodada"]],"2027-04-01":[["bsa","BR 08","Brasileirão Série A: 8ª rodada"]],"2027-04-04":[["bsa","BR 09","Brasileirão Série A: 9ª rodada"]],"2027-04-11":[["bsa","BR 10","Brasileirão Série A: 10ª rodada"]],"2027-04-18":[["bsa","BR 11","Brasileirão Série A: 11ª rodada"]],"2027-04-25":[["bsa","BR 12","Brasileirão Série A: 12ª rodada"]],"2027-05-02":[["bsa","BR 13","Brasileirão Série A: 13ª rodada"]],"2027-05-09":[["bsa","BR 14","Brasileirão Série A: 14ª rodada"]],"2027-05-16":[["bsa","BR 15","Brasileirão Série A: 15ª rodada"]],"2027-05-23":[["bsa","BR 16","Brasileirão Série A: 16ª rodada"]],"2027-05-30":[["bsa","BR 17","Brasileirão Série A: 17ª rodada"]],"2027-06-06":[["bsa","BR 18","Brasileirão Série A: 18ª rodada"]],"2027-06-17":[["bsa","BR 19","Brasileirão Série A: 19ª rodada"]],"2027-07-28":[["bsa","BR 20","Brasileirão Série A: 20ª rodada"],["csu","SUL PO volta","Sul-Americana: playoff, volta"]],"2027-08-01":[["bsa","BR 21","Brasileirão Série A: 21ª rodada"]],"2027-08-04":[["bsa","BR 22","Brasileirão Série A: 22ª rodada"]],"2027-08-08":[["bsa","BR 23","Brasileirão Série A: 23ª rodada"]],"2027-08-15":[["bsa","BR 24","Brasileirão Série A: 24ª rodada"]],"2027-08-25":[["bsa","BR 25","Brasileirão Série A: 25ª rodada"]],"2027-09-01":[["bsa","BR 26","Brasileirão Série A: 26ª rodada"]],"2027-09-05":[["bsa","BR 27","Brasileirão Série A: 27ª rodada"]],"2027-09-12":[["bsa","BR 28","Brasileirão Série A: 28ª rodada"]],"2027-09-19":[["bsa","BR 29","Brasileirão Série A: 29ª rodada"]],"2027-10-07":[["bsa","BR 30","Brasileirão Série A: 30ª rodada"]],"2027-10-10":[["bsa","BR 31","Brasileirão Série A: 31ª rodada"]],"2027-10-17":[["bsa","BR 32","Brasileirão Série A: 32ª rodada"]],"2027-10-24":[["bsa","BR 33","Brasileirão Série A: 33ª rodada"]],"2027-10-27":[["bsa","BR 34","Brasileirão Série A: 34ª rodada"]],"2027-11-03":[["bsa","BR 35","Brasileirão Série A: 35ª rodada"]],"2027-11-21":[["bsa","BR 36","Brasileirão Série A: 36ª rodada"]],"2027-11-28":[["bsa","BR 37","Brasileirão Série A: 37ª rodada"]],"2027-12-01":[["bsa","BR 38","Brasileirão Série A: 38ª rodada (rodada final)"]],"2027-01-10":[["est","EST 01","Estaduais: 1ª data"]],"2027-01-13":[["est","EST 02","Estaduais: 2ª data"]],"2027-01-17":[["est","EST 03","Estaduais: 3ª data"]],"2027-01-20":[["est","EST 04","Estaduais: 4ª data"]],"2027-01-24":[["est","EST 05","Estaduais: 5ª data"],["sup","SUPERCOPA","Supercopa do Brasil"]],"2027-01-31":[["est","EST 06","Estaduais: 6ª data"]],"2027-02-06":[["est","EST 07","Estaduais: 7ª data"]],"2027-02-14":[["est","EST 08","Estaduais: 8ª data"]],"2027-02-21":[["est","EST 09","Estaduais: 9ª data"]],"2027-02-28":[["est","EST 10","Estaduais: 10ª data"]],"2027-03-07":[["est","EST 11","Estaduais: 11ª data"]],"2027-02-24":[["cbr","CdB F5 ida","Copa do Brasil: fase 5, ida (1ª janela)"],["lib","LIB F2 volta","Libertadores: fase 2, volta"],["rec","RECOPA volta","Recopa Sul-Americana: volta"]],"2027-03-03":[["cbr","CdB F5 volta","Copa do Brasil: fase 5, volta (1ª janela)"],["lib","LIB F3 ida","Libertadores: fase 3, ida"]],"2027-03-17":[["cbr","CdB F5 ida*","Copa do Brasil: fase 5, ida (2ª janela: clubes da Recopa e da fase 2 da Libertadores)"]],"2027-04-21":[["cbr","CdB F5 volta*","Copa do Brasil: fase 5, volta (2ª janela)"]],"2027-05-12":[["cbr","CdB OIT ida","Copa do Brasil: oitavas, ida (1ª janela; obrigatória para quem cedeu o estádio à Copa feminina)"]],"2027-06-02":[["cbr","CdB OIT volta","Copa do Brasil: oitavas, volta (1ª janela)"]],"2027-06-20":[["cbr","CdB OIT ida*","Copa do Brasil: oitavas, ida (2ª janela)"]],"2027-06-23":[["cbr","CdB OIT volta*","Copa do Brasil: oitavas, volta (2ª janela)"]],"2027-08-22":[["cbr","CdB QF ida","Copa do Brasil: quartas, ida (domingo)"]],"2027-08-29":[["cbr","CdB QF volta","Copa do Brasil: quartas, volta (domingo)"]],"2027-10-31":[["cbr","CdB SF ida","Copa do Brasil: semifinal, ida (domingo)"]],"2027-11-07":[["cbr","CdB SF volta","Copa do Brasil: semifinal, volta (domingo)"]],"2027-12-05":[["cbr","CdB FINAL","Copa do Brasil: final única (domingo)"]],"2027-04-07":[["lib","LIB G1","Libertadores: fase de grupos, 1ª rodada"],["csu","SUL G1","Sul-Americana: fase de grupos, 1ª rodada"],["reg","REG 03","Regionais (Copa do Nordeste e outras): 3ª data"]],"2027-04-14":[["lib","LIB G2","Libertadores: fase de grupos, 2ª rodada"],["csu","SUL G2","Sul-Americana: fase de grupos, 2ª rodada"],["reg","REG 04","Regionais (Copa do Nordeste e outras): 4ª data"]],"2027-04-28":[["lib","LIB G3","Libertadores: fase de grupos, 3ª rodada"],["csu","SUL G3","Sul-Americana: fase de grupos, 3ª rodada"],["reg","REG 05","Regionais (Copa do Nordeste e outras): 5ª data"]],"2027-05-05":[["lib","LIB G4","Libertadores: fase de grupos, 4ª rodada"],["csu","SUL G4","Sul-Americana: fase de grupos, 4ª rodada"],["reg","REG 06","Regionais (Copa do Nordeste e outras): 6ª data"]],"2027-05-19":[["lib","LIB G5","Libertadores: fase de grupos, 5ª rodada"],["csu","SUL G5","Sul-Americana: fase de grupos, 5ª rodada"],["reg","REG 07","Regionais (Copa do Nordeste e outras): 7ª data"]],"2027-05-26":[["lib","LIB G6","Libertadores: fase de grupos, 6ª rodada"],["csu","SUL G6","Sul-Americana: fase de grupos, 6ª rodada"],["reg","REG 08","Regionais (Copa do Nordeste e outras): 8ª data"]],"2027-08-11":[["lib","LIB OIT ida","Libertadores: oitavas, ida"],["csu","SUL OIT ida","Sul-Americana: oitavas, ida"]],"2027-08-18":[["lib","LIB OIT volta","Libertadores: oitavas, volta"],["csu","SUL OIT volta","Sul-Americana: oitavas, volta"]],"2027-09-08":[["lib","LIB QF ida","Libertadores: quartas, ida"],["csu","SUL QF ida","Sul-Americana: quartas, ida"]],"2027-09-15":[["lib","LIB QF volta","Libertadores: quartas, volta"],["csu","SUL QF volta","Sul-Americana: quartas, volta"]],"2027-10-13":[["lib","LIB SF ida","Libertadores: semifinal, ida"],["csu","SUL SF ida","Sul-Americana: semifinal, ida"]],"2027-10-20":[["lib","LIB SF volta","Libertadores: semifinal, volta"],["csu","SUL SF volta","Sul-Americana: semifinal, volta"]],"2027-11-27":[["lib","LIB FINAL","Libertadores: final (sábado)"]],"2027-07-21":[["csu","SUL PO ida","Sul-Americana: playoff, ida"]],"2027-11-20":[["csu","SUL FINAL","Sul-Americana: final (sábado)"]],"2027-03-24":[["reg","REG 01","Regionais (Copa do Nordeste e outras): 1ª data"]],"2027-03-28":[["reg","REG 02","Regionais (Copa do Nordeste e outras): 2ª data"],["dat","PÁSCOA","Páscoa"]],"2027-06-09":[["reg","REG 09","Regionais (Copa do Nordeste e outras): 9ª data"]],"2027-06-13":[["reg","REG 10","Regionais (Copa do Nordeste e outras): 10ª data"]],"2027-12-08":[["int","INTERCONT.","Copa Intercontinental da Fifa: início (previsão)"]],"2027-12-15":[["int","INTERC. FINAL","Copa Intercontinental da Fifa: final (previsão)"]],"2027-06-24":[["copa","COPA FEM.","Copa do Mundo feminina: abertura (24/6 a 25/7)"],["inf","RECESSO","Início do recesso (18 dias)"],["dat","SÃO JOÃO","Festa de São João"]],"2027-07-25":[["copa","COPA FEM. FINAL","Copa do Mundo feminina: final"]],"2027-01-05":[["inf","FIM PRÉ-TEMP.","Fim da pré-temporada (15 dias)"]],"2027-07-11":[["inf","FIM RECESSO","Fim do recesso"]],"2027-07-12":[["inf","INTERTEMP.","Início da intertemporada (15 dias)"]],"2027-07-26":[["inf","FIM INTERTEMP.","Fim da intertemporada"]],"2027-12-06":[["inf","RECESSO","Início do recesso da Série A (15 dias)"]],"2027-12-20":[["inf","FIM RECESSO","Fim do recesso"]],"2027-12-21":[["inf","PRÉ-TEMP.","Início da pré-temporada"]],"2027-01-01":[["dat","CONFRAT.","Confraternização Universal"]],"2027-01-04":[["dat","JANELA","Janela de registros: abertura"]],"2027-02-07":[["dat","CARNAVAL","Carnaval"]],"2027-02-08":[["dat","CARNAVAL","Carnaval"]],"2027-02-09":[["dat","CARNAVAL","Carnaval"]],"2027-03-02":[["dat","JANELA FECHA","Janela de registros: fechamento"]],"2027-03-26":[["dat","PAIXÃO","Paixão de Cristo"]],"2027-07-19":[["dat","JANELA","Janela de registros: abertura"]],"2027-09-10":[["dat","JANELA FECHA","Janela de registros: fechamento"]],"2027-12-25":[["dat","NATAL","Natal"]],"2027-11-18":[["esc","ESCAPE","Data escape (jogos adiados)"]],"2027-11-24":[["esc","ESCAPE","Data escape (jogos adiados)"]]},"faixas":{"fifa":[["2027-03-22","2027-03-30"],["2027-06-07","2027-06-15"],["2027-09-20","2027-10-05"],["2027-11-08","2027-11-16"]],"copa":[["2027-06-24","2027-07-25"]]},"conf":{"2027-02-17":"4ª rodada no mesmo dia da fase 2 da Libertadores e da Recopa: Athletico, Santos e Palmeiras ficam fora","2027-03-10":"5ª rodada no mesmo dia da volta da fase 3 da Libertadores: fica fora quem passar da fase 2","2027-04-01":"8ª rodada numa quinta, 2 dias depois da Data Fifa (que vai até terça, 30/3)","2027-06-17":"19ª rodada numa quinta, 2 dias depois da Data Fifa (até terça, 15/6)","2027-07-28":"20ª rodada no mesmo dia da volta do playoff da Sul-Americana","2027-10-07":"30ª rodada numa quinta, 2 dias depois da Data Fifa (até terça, 5/10)","2027-11-21":"36ª rodada no dia seguinte à final da Sul-Americana (sábado, 20/11)","2027-11-28":"37ª rodada no dia seguinte à final da Libertadores (sábado, 27/11)"},"cats":[["bsa","Brasileirão (Série A)"],["cbr","Copa do Brasil (da fase 5)"],["lib","Libertadores (da fase 2)"],["csu","Sul-Americana"],["rec","Recopa"],["sup","Supercopa"],["est","Estaduais"],["reg","Regionais"],["fifa","Data Fifa"],["copa","Copa do Mundo feminina"],["int","Copa Intercontinental"],["inf","Pausas da temporada"],["dat","Feriados e janelas"],["esc","Escape"]]};
+let pdfSel=null;
+function naFaixa(iso,c){return (PDF.faixas[c]||[]).some(([a,b])=>iso>=a&&iso<=b)}
+function renderPDF(){
+  const DS=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
+  const off=m=>(new Date(2027,m,1).getDay()+6)%7;
+  let h=`<h2>Calendário do futebol do Brasil 2027 · só o que envolve clubes da Série A</h2>
+  <div class="calRes"><p>O calendário da CBF (versão de 09/10/2026), com Copa do Brasil a partir da fase 5, Libertadores a partir da fase 2 e Sul-Americana da fase de grupos. <b>Clique numa competição</b> para destacá-la sozinha; clique de novo para ver tudo. Passe o mouse (ou toque) num dia para ver o que tem.</p></div>
+  <div class="pdfLeg" id="pdfLeg">${PDF.cats.map(([k,n])=>`<button data-c="${k}"${pdfSel===k?' class="on"':''}><i class="${k}"></i>${n}</button>`).join('')}<button data-c="conf" class="conf${pdfSel==='conf'?' on':''}"><i class="conf"></i>Rodadas em conflito (${Object.keys(PDF.conf).length})</button></div>
+  <div class="pdfWrap"><table class="pdf${pdfSel?' sel':''}${pdfSel==='conf'?' selconf':''}"><tr><th class="dia"></th>${MESES.map(m=>`<th>${m}</th>`).join('')}</tr>`;
+  for(let r=0;r<37;r++){
+    h+=`<tr><td class="dia">${DS[r%7]}</td>`;
+    for(let m=0;m<12;m++){
+      const d=r-off(m)+1,dias=new Date(2027,m+1,0).getDate();
+      if(d<1||d>dias){h+='<td class="vazio"></td>';continue}
+      const iso=`2027-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`,e=PDF.ev[iso]||[];
+      const fx=naFaixa(iso,'fifa')?'fifa':naFaixa(iso,'copa')?'copa':'';
+      const cf=PDF.conf[iso];
+      const vis=pdfSel&&(pdfSel===fx||(pdfSel==='conf'&&(cf||fx==='fifa')));
+      let cls=[];if(fx)cls.push('b-'+fx);if(r%7>4)cls.push('fds');if(cf)cls.push('cf');if(vis)cls.push('vis');
+      const tip=[`${d} de ${MESES[m]} (${DS[r%7].toLowerCase()})`].concat(fx==='fifa'?['Data Fifa']:[]).concat(e.map(x=>x[2])).concat(cf?['⚠ '+cf]:[]);
+      h+=`<td class="${cls.join(' ')}" data-t="${tip.join('|').replace(/"/g,'')}"><span class="n">${d}</span>${e.map(x=>`<span class="c ${x[0]}${pdfSel&&(pdfSel===x[0]||(pdfSel==='conf'&&(cf||(/FINAL$/.test(x[1])&&(x[0]==='lib'||x[0]==='csu')))))?' vis':''}">${x[1]}</span>`).join('')}</td>`;
+    }
+    h+='</tr>';
+  }
+  h+=`</table></div>
+  <div class="pdfRes">
+   <div class="card"><h3>Rodadas em conflito</h3><div class="dest">8</div><div class="miud">das 38: mesmo dia de jogo continental, véspera de final ou menos de 3 dias depois da Data Fifa.</div></div>
+   <div class="card"><h3>Datas livres</h3><div class="dest">1</div><div class="miud">quarta ou domingo sem jogo de clube da Série A entre a 1ª rodada (27/1) e a última (1/12): o domingo de Carnaval.</div></div>
+   <div class="card"><h3>Brasileirão no meio da semana</h3><div class="dest">15</div><div class="miud">rodadas de segunda a quinta. A Copa do Brasil, das quartas à final, joga só aos domingos.</div></div>
+  </div>
+  <div class="bloco"><h2>As 8 rodadas em conflito</h2><ol class="confLista">${Object.entries(PDF.conf).map(([iso,t])=>{const p=iso.split('-');return `<li><b>${+p[2]}/${+p[1]}</b> · ${t}</li>`}).join('')}</ol>
+  <p class="miud">Fonte: Calendário do Futebol do Brasil 2027, masculino profissional (CBF, versão de 09/10/2026). Clubes da pré-Libertadores e da Recopa conforme as classificações de 2026. Datas com * na Copa do Brasil: 2ª janela, usada só por parte dos clubes.</p></div>`;
+  $('#app').innerHTML=h+'<div id="calTip" class="calTip" hidden></div>';
+  document.querySelectorAll('#pdfLeg button').forEach(b=>b.onclick=()=>{pdfSel=pdfSel===b.dataset.c?null:b.dataset.c;renderPDF()});
+  const tip=$('#calTip'),mostra=(td,x,y)=>{const p=td.dataset.t.split('|');tip.innerHTML='';const b=document.createElement('b');b.textContent=p[0];tip.appendChild(b);p.slice(1).forEach(l=>{const dv=document.createElement('div');dv.textContent=l;tip.appendChild(dv)});tip.hidden=false;const w=tip.offsetWidth,hh=tip.offsetHeight;tip.style.left=Math.max(8,Math.min(innerWidth-w-8,x+12))+'px';tip.style.top=Math.max(8,Math.min(innerHeight-hh-8,y+12))+'px'};
+  const t=document.querySelector('table.pdf');
+  t.addEventListener('pointermove',e=>{const td=e.target.closest('td[data-t]');if(td)mostra(td,e.clientX,e.clientY);else tip.hidden=true});
+  t.addEventListener('pointerleave',()=>tip.hidden=true);
+  t.addEventListener('click',e=>{const td=e.target.closest('td[data-t]');if(td)mostra(td,e.clientX,e.clientY)});
+}
+
+/* ---------------- JOGOS MEMORÁVEIS (site próprio, mesma origem) ---------------- */
+function carregaMemo(){
+  const f=$('#memoFrame');if(f.dataset.ok)return;f.dataset.ok=1;
+  const url=(location.hostname.endsWith('github.io')||location.hostname==='localhost')?'/jogos-memoraveis/':'https://vcanedo88.github.io/jogos-memoraveis/';
+  f.addEventListener('load',()=>{
+    try{const d=f.contentDocument;if(!d)throw 0;
+      const st=d.createElement('style');st.textContent='header.topo,.casca>svg.escanteio,footer.rodape{display:none!important}main{padding-top:0!important}';d.head.appendChild(st);
+      const ajusta=()=>{f.style.height=Math.max(900,d.documentElement.scrollHeight)+'px'};ajusta();
+      new ResizeObserver(ajusta).observe(d.body);
+    }catch(e){f.style.height='2400px'}
+  });
+  f.src=url;
+}
+
 /* ---------------- controles ---------------- */
 function tudo(){
-  const XO=formato==='x';$('#cmpApp').classList.toggle('oculto',!XO);$('#detComo').classList.toggle('oculto',XO);const MO=XO;$('#app').classList.toggle('oculto',MO);document.querySelector('.barra').classList.toggle('oculto',MO);
+  const XO=formato==='x',ME=formato==='m';$('#cmpApp').classList.toggle('oculto',!XO);$('#memoApp').classList.toggle('oculto',!ME);$('#detComo').classList.toggle('oculto',XO||ME);if(ME)carregaMemo();const MO=XO||ME;$('#app').classList.toggle('oculto',MO);document.querySelector('.barra').classList.toggle('oculto',MO);
   if(MO){['#tabsM','#detJogos'].forEach(x=>$(x).classList.add('oculto'));$('#mc').parentElement.classList.add('oculto');return}
   const K=formato==='k';$('#ctlK').classList.toggle('oculto',!K);
   if(K){['#tabsM','#ctlH','#op24','#op18','#ctlSim','#ctlEu','#detJogos'].forEach(x=>$(x).classList.add('oculto'));$('#mc').parentElement.classList.add('oculto');renderK();return}
