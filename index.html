@@ -830,7 +830,7 @@ function renderPDF(){
   h+=`</table></div>
   <div class="pdfRes">
    <div class="card"><h3>Rodadas em conflito</h3><div class="dest">8</div><div class="miud">das 38: mesmo dia de jogo continental, véspera de final ou menos de 3 dias depois da Data Fifa.</div></div>
-   <div class="card"><h3>Datas livres</h3><div class="dest">1</div><div class="miud">quarta ou domingo sem jogo de clube da Série A entre a 1ª rodada (27/1) e a última (1/12): o domingo de Carnaval.</div></div>
+   <div class="card"><h3>Datas livres</h3><div class="dest">1</div><div class="miud">quarta ou domingo livre para a Série A entre a 1ª rodada (27/1) e a última (1/12), fora das Datas Fifa e das pausas: o domingo de Carnaval.</div></div>
    <div class="card"><h3>Brasileirão no meio da semana</h3><div class="dest">15</div><div class="miud">rodadas de segunda a quinta. A Copa do Brasil, das quartas à final, joga só aos domingos.</div></div>
   </div>
   <div class="bloco"><h2>As 8 rodadas em conflito</h2><ol class="confLista">${Object.entries(PDF.conf).map(([iso,t])=>{const p=iso.split('-');return `<li><b>${+p[2]}/${+p[1]}</b> · ${t}</li>`}).join('')}</ol>
