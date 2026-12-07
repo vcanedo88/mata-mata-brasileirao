@@ -294,7 +294,7 @@ table.pdf td[data-t]{cursor:pointer}
 #memoApp .memoTopo{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:14px 0 10px}
 #memoApp h2{margin:0}
 #memoFrame{width:100%;border:0;border-top:1px solid var(--linha);display:block;min-height:640px}
-</style>
+.resT{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:6px 0 22px}.rt{border-top:3px solid var(--roxo);padding:10px 2px 0}.rtN{font-size:46px;font-weight:700;line-height:1;color:var(--roxo)}.rtN.p{font-size:22px;line-height:1.15;min-height:46px;display:flex;align-items:flex-end}.rtL{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin:6px 0 2px}.zonas{display:flex;flex-direction:column;gap:6px}.zn{display:flex;align-items:center;gap:10px;font-size:14px}.zc{flex:0 0 92px;text-align:center;color:#fff;font-weight:700;font-size:13px;padding:6px 4px;border-radius:6px}.resL p{margin:0 0 8px;font-size:14px;line-height:1.45}.resC{display:flex;gap:22px;flex-wrap:wrap;margin:12px 0;font-size:14px}.resC b{font-size:20px}.resC .vm{color:#c2281e}@media(max-width:800px){.resT{grid-template-columns:repeat(2,minmax(0,1fr))}.rtN{font-size:38px}.rtN.p{font-size:18px;min-height:38px}}</style>
 </head>
 <body>
 <div class="casca"><svg class="escanteio" viewBox="0 0 140 140" aria-hidden="true"><path class="lados" d="M2 140V2H140"/><path class="arco" d="M2 42A40 40 0 0 0 42 2"/></svg>
@@ -310,7 +310,7 @@ table.pdf td[data-t]{cursor:pointer}
   
 </div>
 <div class="barra">
-  <span class="seg modoSeg" id="tabsM"><button class="tab" data-m="cal" id="tabCal">Calendário</button><button class="tab on" data-m="sim">Simulação</button></span>
+  <span class="seg modoSeg" id="tabsM"><button class="tab" data-m="res" id="tabRes">Resumo</button><button class="tab" data-m="cal" id="tabCal">Calendário</button><button class="tab on" data-m="sim">Simulação</button></span>
   <span id="ctlSim" style="display:contents">
     <span class="seg" id="opTemp"><button data-t="26" class="on">2026 · jogos reais</button><button data-t="27">2027 · novos clubes</button></span>
     <button class="btn" id="rodar">Simular de novo</button>
@@ -571,7 +571,7 @@ function renderConf(){
   <div class="grid bloco"><div>${htmlQuad(r.hexConm,'Hexagonal da Conmebol · 5º ao 7º de cada conferência',i=>(i+1)+'º da fila')}<p class="miud">Turno único, 5 rodadas, começando no dia da volta das quartas. Os 3 de melhor campanha geral jogam 3 vezes em casa. Começa do zero, e a melhor campanha desempata. Define a ordem da fila para as vagas na Libertadores e na Sul-Americana.</p></div>
   <div>${htmlQuad(r.hexQueda,'Hexagonal do rebaixamento · 8º ao 10º de cada conferência',i=>i>=2?'<b style="color:#c2281e">cai</b>':'fica')}<p class="miud">Mesmo formato: turno único, 3 jogos em casa para as 3 melhores campanhas, começa do zero. Os 4 últimos caem: continuam 4 rebaixados.</p></div></div>
   <p class="miud">28 jogos por clube: turno e returno contra os 9 da própria conferência (18) e um jogo contra cada clube da outra (10, com 5 em casa e 5 fora). Todos os jogos contam para a tabela da conferência e para a classificação geral.${temp==='26'?' Em 2026, os placares são os reais; nos cruzados vale o jogo com o mando sorteado.':''}</p>
-  ${blocoCal("c")}`;
+  `;
   $('#detTit').textContent=temp==='26'?'Os 280 jogos da fase de conferências (resultados reais de 2026)':'Todos os 280 jogos simulados da fase de conferências';
   $('#jogos').innerHTML='<div style="margin:8px 0"><select id="selConf"><option value="A">Conferência A</option><option value="B">Conferência B</option><option value="X">Jogos cruzados</option></select></div><div id="rodSel" class="rod"></div>';
   const mostra=k=>{const js=r.jogos.filter(j=>k==='X'?j[4]==='cruz':j[4]==='conf'&&(k==='A'?inA.has(j[0]):!inA.has(j[0])));$('#rodSel').innerHTML=js.map(([a,b,x,y])=>`<div>${esc(a,18)}${nm(a)} <b>${x} x ${y}</b> ${nm(b)}${esc(b,18)}</div>`).join('')};
@@ -590,7 +590,7 @@ function renderSim(){
     const listaSim=soReais?D.restantes18.map(([a,b,rd])=>`<div><span class="miud">${rd}ª</span> ${esc(a,18)}${nm(a)} <b>x</b> ${nm(b)}${esc(b,18)}</div>`).join(''):r.restantes.map(([a,b,x,y],k)=>`<div><span class="miud">${D.restantes18[k][2]}ª</span> ${esc(a,18)}${nm(a)} <b>${x} x ${y}</b> ${nm(b)}${esc(b,18)}</div>`).join('');
     const blocoSim=1?'':`<div class="bloco"><h2>${soReais?'Os':'Os'} ${D.restantes18.length} jogos ${soReais?'que faltam':'simulados'} entre os 18</h2><p class="miud" style="margin-top:-4px">Confrontos entre esses 18 clubes nas duas últimas rodadas do Brasileirão 2026 (37ª e 38ª), que ainda não aconteceram. ${soReais?'Ainda sem resultado.':'O placar é da simulação, não é real.'}</p><div class="rod">${listaSim}</div>
       <p class="miud"><b>Já completaram os 34 jogos reais (${completos.length}):</b> ${completos.join(', ')||'nenhum'}. <b>Têm jogos simulados (${D.A18.length-completos.length}):</b> ${D.A18.filter(t=>simC[t]).map(t=>`${t} (${simC[t]})`).join(', ')}.</p></div>`;
-    h+=`<div class="grid"><div><h2>${temp==='26'?'1ª fase real · os 18 de 2026 (sem '+esc('Remo',22)+esc('Chapecoense',22)+')':'1ª fase simulada · os 18 de 2027'}</h2>${htmlTabela(tab,18,null)}<p class="miud">${temp==='26'?'Os 34 jogos de cada clube são os resultados reais do Brasileirão 2026, com Botafogo e Internacional. Os jogos contra Remo e Chapecoense não contam. Só o mata-mata e o duelo da queda são simulados.':'Turno e returno entre os 18 de 2027: os 16 da Série A 2026 que não caíram, mais Novorizontino e Juventude, campeão e vice da Série B. Todos os 306 jogos são simulados.'}</p>${blocoSim}${blocoCal("18")}</div><div>
+    h+=`<div class="grid"><div><h2>${temp==='26'?'1ª fase real · os 18 de 2026 (sem '+esc('Remo',22)+esc('Chapecoense',22)+')':'1ª fase simulada · os 18 de 2027'}</h2>${htmlTabela(tab,18,null)}<p class="miud">${temp==='26'?'Os 34 jogos de cada clube são os resultados reais do Brasileirão 2026, com Botafogo e Internacional. Os jogos contra Remo e Chapecoense não contam. Só o mata-mata e o duelo da queda são simulados.':'Turno e returno entre os 18 de 2027: os 16 da Série A 2026 que não caíram, mais Novorizontino e Juventude, campeão e vice da Série B. Todos os 306 jogos são simulados.'}</p>${blocoSim}</div><div>
     <h2>Mata-mata do título · jogos únicos</h2><div class="chave">
     ${col('Quartas',folga(r.tab[0].clube,pos)+cartao(c.quartas[0].A,c.quartas[0].B,pos,c.quartas[0])+cartao(c.quartas[1].A,c.quartas[1].B,pos,c.quartas[1])+folga(r.tab[1].clube,pos))}
     ${col('Semifinais',c.semis.map(j=>cartao(j.A,j.B,pos,j)).join(''))}${col('Final',cartao(c.final[0].A,c.final[0].B,pos,c.final[0]))}</div>
@@ -828,6 +828,27 @@ let calK='pdf';
 const CAT={bra:'Brasileirão',mm:'Brasileirão: mata-mata',quad:'Quadrangulares',cdb:'Copa do Brasil',conm:'Libertadores, Sul-Americana e Recopa',inter:'Copa Intercontinental da Fifa',fifa:'Data Fifa',copa:'Copa do Mundo feminina',est:'Estaduais e Supercopa',out:'Carnaval',alt:'Data alternativa do mata-mata'};
 const PRI=['mm','bra','cdb','conm','inter','fifa','copa','est','out','alt'];
 const MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const RES={'18':{tiles:[['18','clubes',''],['37','datas','34 na 1ª fase'],['Playoff','de rebaixamento','15º x 16º, ida e volta'],['Quartas, semi e final','jogo único','1º e 2º folgam nas quartas']],
+ linhas:[['Brasileirão','17/2 a 5/12. 1ª fase em turno e returno até 7/11; mata-mata em 24/11 (ou 21/11, se não houver brasileiro na final da Sula), 1/12 e 5/12.'],
+  ['Estaduais','as mesmas 11 datas de hoje, terminando em 14/2: ganham as quartas 27/1, 3/2 e 10/2, hoje do Brasileirão (nelas também há 2ª, 3ª e 4ª fases da Copa do Brasil).'],
+  ['Copa do Brasil','mesmo formato, antecipada: quartas 1/8 e 8/8, semis 12/9 e 19/9, final única no domingo 24/10, antes do mata-mata do Brasileirão.'],
+  ['Férias','7º ao 14º e os 2 rebaixados direto param em 7/11 (férias a partir de 8/11).'],
+  ['Sem mudança','Libertadores, Sul-Americana, Data Fifa, Copa feminina e Copa do Brasil até as oitavas.']]},
+ 'c':{tiles:[['20','clubes','2 conferências de 10'],['34','datas','28 na 1ª fase'],['Hexagonais','Conmebol e rebaixamento','turno único, 4 dos 6 caem'],['Quartas, semi e final','ida e volta','1º ao 4º de cada conferência']],
+ linhas:[['Brasileirão','21/2 a 5/12. Conferências até 27/10 (18 jogos dentro da conferência, 10 contra a outra); mata-mata de 31/10 a 5/12; hexagonais de 31/10 a 1/12. A final de 5/12 fica sozinha no domingo.'],
+  ['Estaduais','as mesmas 11 datas de hoje, terminando em 14/2: ganham as quartas 27/1, 3/2 e 10/2, hoje do Brasileirão (nelas também há 2ª, 3ª e 4ª fases da Copa do Brasil).'],
+  ['Copa do Brasil','mesmo formato, trocando datas com o Brasileirão: quartas 1/8 e 8/8, semis 12/9 e 19/9, final única no domingo 24/10, antes do mata-mata.'],
+  ['Férias','ninguém fica sem calendário depois das conferências; os 4 eliminados nas quartas são os primeiros a parar, a partir de 4/11.'],
+  ['Sem mudança','Libertadores, Sul-Americana, Data Fifa, Copa feminina e Copa do Brasil até as oitavas.']]}};
+function renderRes(k){
+  const R=RES[k],Q=PDFF[k],nConf=Object.keys(Q.conf).length;
+  let h=`<div class="resT">${R.tiles.map(([a,b,c])=>`<div class="rt"><div class="rtN${a.length>4?' p':''}">${a}</div><div class="rtL">${b}</div>${c?`<div class="miud">${c}</div>`:''}</div>`).join('')}</div>`;
+  h+=`<div class="grid"><div><h2>Quem vai para onde</h2><div class="zonas">${ZONAS[k].map(([a,b,cor,t])=>{const i=t.indexOf(':');return `<div class="zn"><span class="zc" style="background:${cor};color:${['#cfcbd6','#16DE37'].includes(cor)?'#1a1a1a':'#fff'}">${t.slice(0,i)}</span><span>${t.slice(i+1).trim()}</span></div>`}).join('')}</div>${k==='c'?'<p class="miud">Posições dentro de cada conferência. Quartas cruzadas: 1º de uma x 4º da outra, 2º x 3º.</p>':''}</div>
+  <div><h2>O ano de 2027 neste formato</h2><div class="resL">${R.linhas.map(([a,b])=>`<p><b>${a}:</b> ${b}</p>`).join('')}</div>
+  <div class="resC"><span><b class="vm">${nConf}</b> rodadas em conflito <span class="miud">(CBF: 8)</span></span><span><b>${Q.mid}</b> no meio da semana <span class="miud">(CBF: 15)</span></span></div>
+  <div class="cmpBtns"><button class="btn" onclick="modo='cal';tudo();scrollTo(0,0)">Ver o calendário</button><button class="btn sec" onclick="modo='sim';tudo();renderMC();scrollTo(0,0)">Simular</button></div></div></div>`;
+  $('#app').innerHTML=h;
+}
 function blocoCal(k){const r=CALK.f[k][1];return `<div class="bloco"><h2>O calendário em 2027</h2><div class="calRes">${r.linhas.map(l=>`<p>${l}</p>`).join('')}</div><button class="btn sec" onclick="abreCal('${k}')">Ver o calendário de 2027 deste formato</button></div>`}
 function abreCal(k){if(k==='18'||k==='c'){document.querySelector(`#tabsF .tab[data-f="${k}"]`).click();modo='cal';tudo()}else{document.querySelector('#tabsF .tab[data-f="k"]').click()}scrollTo(0,0)}
 function eventosDia(iso){return (CALK.f[calK][0][iso]||[]).concat(CALK.base[iso]||[])}
@@ -887,12 +908,12 @@ function renderPDF(){
   const temJogo=(m,d)=>(Q.ev[isoDe(m,d)]||[]).some(x=>JOGO.has(x[0]));
   let h=CBF?`<h2>Calendário do futebol do Brasil 2027 · só o que envolve clubes da Série A</h2>
   <div class="calRes"><p>O calendário da CBF (versão de 09/10/2026), com Copa do Brasil a partir da fase 5, Libertadores a partir da fase 2 e Sul-Americana da fase de grupos. <b>Toque numa competição</b> para destacá-la sozinha. Toque num dia para ver o que tem e quais clubes jogam.</p></div>`
-  :`<h2>${Q.titulo} · o ano de 2027 nesse formato</h2><div class="calRes">${Q.linhas.map(l=>`<p>${l}</p>`).join('')}<p>Libertadores, Sul-Americana, Data Fifa, Copa feminina e a Copa do Brasil até as oitavas ficam como no calendário da CBF.</p></div>`;
-  h+=`<div class="pdfRes dois">
+  :'';
+  if(CBF)h+=`<div class="pdfRes dois">
    <div class="card cfCard"><h3>⚠ Rodadas em conflito</h3><div class="dest">${nConf}</div><div class="miud">das ${nDat} datas do Brasileirão: no mesmo dia de jogo continental, no dia seguinte a uma final continental ou menos de 3 dias depois da Data Fifa.${CBF?'':' Na CBF, 8 de 38.'}</div></div>
    <div class="card"><h3>Brasileirão no meio da semana</h3><div class="dest">${mid}</div><div class="miud">das ${nDat} datas, de segunda a quinta.${CBF?' A Copa do Brasil, das quartas à final, joga só aos domingos.':' Na CBF, 15 de 38.'}</div></div>
-  </div>
-  <div class="pdfLeg" id="pdfLeg"><button data-c="conf" class="conf${pdfSel==='conf'?' on':''}"><i class="conf">!</i>Só as rodadas em conflito (${nConf})</button>${Q.cats.map(([k,n])=>`<button data-c="${k}"${pdfSel===k?' class="on"':''}><i class="${k}"></i>${n}</button>`).join('')}</div>
+  </div>`;
+  h+=`<div class="pdfLeg" id="pdfLeg"><button data-c="conf" class="conf${pdfSel==='conf'?' on':''}"><i class="conf">!</i>Só as rodadas em conflito (${nConf})</button>${Q.cats.map(([k,n])=>`<button data-c="${k}"${pdfSel===k?' class="on"':''}><i class="${k}"></i>${n}</button>`).join('')}</div>
   <div class="calVis"><span class="seg" id="calVis"><button data-v="ano"${calVis==='ano'?' class="on"':''}>Ano inteiro</button><button data-v="mes"${calVis==='mes'?' class="on"':''}>Mês a mês</button></span></div>`;
   if(calVis==='ano'){
     h+=`<div class="pdfWrap"><table class="pdf${pdfSel?' sel':''}${pdfSel==='conf'?' selconf':''}"><tr><th class="dia"></th>${MESES.map(m=>`<th>${m}</th>`).join('')}</tr>`;
@@ -917,7 +938,7 @@ function renderPDF(){
       h+=`<li${cf?' class="cfL"':''}><b>${d}/${m+1}</b> <span class="miud">${DS[(off(m)+d-1)%7].toLowerCase()}</span> ${e.map(x=>`<span class="lc ${x[0]}">${x[1]}</span>`).join(' ')}${cf?`<div class="lcf">⚠ ${cf}</div>`:''}</li>`}
     h+='</ul></div>';
   }
-  h+=`<div class="bloco"><h2>⚠ As ${nConf} rodadas em conflito</h2><ol class="confLista">${Object.entries(Q.conf).map(([iso,t])=>{const p=iso.split('-');return `<li><b>${+p[2]}/${+p[1]}</b> · ${t}</li>`}).join('')}</ol>
+  if(CBF)h+=`<div class="bloco"><h2>⚠ As ${nConf} rodadas em conflito</h2><ol class="confLista">${Object.entries(Q.conf).map(([iso,t])=>{const p=iso.split('-');return `<li><b>${+p[2]}/${+p[1]}</b> · ${t}</li>`}).join('')}</ol>
   <p class="miud">${CBF?'Fonte: Calendário do Futebol do Brasil 2027, masculino profissional (CBF, versão de 09/10/2026). Clubes da pré-Libertadores e da Recopa conforme as classificações de 2026. Datas com * na Copa do Brasil: 2ª janela, usada só por parte dos clubes.':'Proposta do canal sobre o calendário da CBF de 2027 (versão de 09/10/2026). Mesmas regras de conflito da aba CBF.'}</p></div>`;
   $('#app').innerHTML=h+'<div id="calTip" class="calTip" hidden></div>';
   document.querySelectorAll('#pdfLeg button').forEach(b=>b.onclick=()=>{pdfSel=pdfSel===b.dataset.c?null:b.dataset.c;renderPDF()});
@@ -956,10 +977,10 @@ function tudo(){
   if(MO){['#tabsM','#detJogos'].forEach(x=>$(x).classList.add('oculto'));$('#mc').parentElement.classList.add('oculto');return}
   const K=formato==='k';$('#ctlK').classList.add('oculto');
   if(K){calK='pdf';['#tabsM','#ctlH','#op24','#op18','#ctlSim','#ctlEu','#detJogos'].forEach(x=>$(x).classList.add('oculto'));$('#mc').parentElement.classList.add('oculto');renderK();return}
-  const H=formato==='h',C=formato==='c';if(C&&modo==='eu')modo='sim';if(formato===24&&modo==='cal')modo='sim';document.querySelectorAll('#tabsM .tab').forEach(x=>x.classList.toggle('on',x.dataset.m===modo));
+  const H=formato==='h',C=formato==='c';if(C&&modo==='eu')modo='sim';if(formato===24&&(modo==='cal'||modo==='res'))modo='sim';document.querySelectorAll('#tabsM .tab').forEach(x=>x.classList.toggle('on',x.dataset.m===modo));
   $('#tabsM').classList.toggle('oculto',H);if(modo==='eu')modo='sim';
-  $('#tabCal').classList.toggle('oculto',formato!==18&&!C);$('#tabCal').textContent=formato===18?'Calendário · 37 datas':'Calendário · 34 datas';
-  if(!H&&modo==='cal'){['#ctlH','#op24','#op18','#ctlSim','#ctlEu','#detJogos','#detComo'].forEach(x=>$(x).classList.add('oculto'));$('#mc').parentElement.classList.add('oculto');calK=C?'c':'18';$('#info').textContent='';renderPDF();return}
+  $('#tabCal').classList.toggle('oculto',formato!==18&&!C);$('#tabRes').classList.toggle('oculto',formato!==18&&!C);$('#tabCal').textContent=formato===18?'Calendário · 37 datas':'Calendário · 34 datas';
+  if(!H&&(modo==='cal'||modo==='res')){['#ctlH','#op24','#op18','#ctlSim','#ctlEu','#detJogos','#detComo'].forEach(x=>$(x).classList.add('oculto'));$('#mc').parentElement.classList.add('oculto');calK=C?'c':'18';$('#info').textContent='';modo==='res'?renderRes(calK):renderPDF();return}
   $('#detComo').classList.remove('oculto');$('#ctlH').classList.toggle('oculto',!H);
   $('#op24').classList.toggle('oculto',H||formato!==24||modo!=='sim');
   $('#op18').classList.add('oculto');$('#opTemp').classList.toggle('oculto',formato!==18&&!C);
@@ -969,7 +990,7 @@ function tudo(){
   if(H){$('#info').textContent='';renderH();return}
   if(modo==='sim')renderSim();else renderEu();
 }
-document.querySelectorAll('#tabsF .tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabsF .tab').forEach(x=>x.classList.toggle('on',x===b));modo=(b.dataset.f==='18'||b.dataset.f==='c')?'cal':'sim';formato=['h','c','k','m','x','p'].includes(b.dataset.f)?b.dataset.f:+b.dataset.f;tudo();if(!['h','k','m','x','p'].includes(formato))renderMC()});
+document.querySelectorAll('#tabsF .tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabsF .tab').forEach(x=>x.classList.toggle('on',x===b));modo=(b.dataset.f==='18'||b.dataset.f==='c')?'res':'sim';formato=['h','c','k','m','x','p'].includes(b.dataset.f)?b.dataset.f:+b.dataset.f;tudo();if(!['h','k','m','x','p'].includes(formato))renderMC()});
 document.querySelectorAll('#tabsM .tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabsM .tab').forEach(x=>x.classList.toggle('on',x===b));modo=b.dataset.m;tudo()});
 document.querySelectorAll('#op24 button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#op24 button').forEach(x=>x.classList.toggle('on',x===b));comClassicos=b.dataset.c==='1';tudo();renderMC()});
 document.querySelectorAll('#op18 button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#op18 button').forEach(x=>x.classList.toggle('on',x===b));soReais=b.dataset.r==='1';renderSim()});
