@@ -285,11 +285,6 @@ table.pdf .alt,.pdfLeg i.alt{background:#fff;color:#0b3d91;border:1px dashed #0b
 .mesLista li.cfL{background:#fdf0ef}.mesLista .lcf{color:#c2281e;font-weight:700;font-size:12px;margin-top:2px}
 @media(max-width:800px){.pdfLeg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;margin-right:-16px}.pdfLeg::-webkit-scrollbar{display:none}.pdfLeg button{flex:none}.pdfRes .card .miud{font-size:12px;line-height:1.35}.pdfRes .card .dest{font-size:26px}}
 @media(max-width:520px){.mesGrid .cel{min-height:56px}.mesGrid .b{font-size:8.5px}.mesGrid .bd.um .b{padding-top:16px}.pdfLeg button{font-size:11px;padding:3px 8px 3px 5px}}
-.probG{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}
-.probG .pc{background:#f5f5f5;border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:4px}
-.probG .pc b{font:800 38px/1.1 Poppins;color:var(--roxo)}.probG .pc.cf b{color:#c2281e}
-.probG .pc span{font:700 15px/1.3 Poppins;color:var(--txt)}.probG .pc i{font-style:normal;font-size:13px;color:var(--txt2)}
-@media(max-width:800px){.probG{grid-template-columns:repeat(2,minmax(0,1fr))}.probG .pc b{font-size:30px}}
 table.pdf td[data-t]{cursor:pointer}
 .pdfRes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
 .pdfRes .card .dest{font-size:30px}
@@ -311,11 +306,11 @@ table.pdf td[data-t]{cursor:pointer}
 </header>
 <main>
 <div class="linhaTabs">
-  <div class="tabs" id="tabsF"><button class="tab on" data-f="p">O problema</button><button class="tab" data-f="18">Formato 1<span class="det"> · 18 clubes</span></button><button class="tab" data-f="c">Formato 2<span class="det"> · 20 clubes</span></button><button class="tab" data-f="x">Hoje x ideias</button><button class="tab" data-f="k">Calendário 2027</button><button class="tab" data-f="h">Simule desde 2003</button><button class="tab" data-f="m">Jogos memoráveis</button></div>
+  <div class="tabs" id="tabsF"><button class="tab on" data-f="k">Calendário 2027</button><button class="tab" data-f="18">Formato 1<span class="det"> · 18 clubes</span></button><button class="tab" data-f="c">Formato 2<span class="det"> · 20 clubes</span></button><button class="tab" data-f="x">Hoje x ideias</button><button class="tab" data-f="h">Simule desde 2003</button><button class="tab" data-f="m">Jogos memoráveis</button></div>
   
 </div>
 <div class="barra">
-  <span class="seg modoSeg" id="tabsM"><button class="tab on" data-m="sim">Simulação</button><button class="tab" data-m="eu">Monte a sua</button></span>
+  <span class="seg modoSeg" id="tabsM"><button class="tab on" data-m="sim">Simulação</button><button class="tab" data-m="eu">Monte a sua</button><button class="tab" data-m="cal" id="tabCal">Calendário 2027</button></span>
   <span id="ctlSim" style="display:contents">
     <button class="btn" id="rodar">Simular de novo</button>
     <span class="seg" id="op18"><button data-r="0" class="on">Tabela com a simulação</button><button data-r="1">Só os jogos reais</button></span>
@@ -339,19 +334,6 @@ table.pdf td[data-t]{cursor:pointer}
 </div>
 <div id="app"></div>
 <div id="memoApp" class="oculto"><div class="memoTopo"><h2>Jogos memoráveis desde 2003</h2><span class="miud">Apenas jogos de clubes brasileiros no Brasileirão, na Copa do Brasil, na Libertadores e no Mundial. <a href="https://vcanedo88.github.io/jogos-memoraveis/" target="_blank" rel="noopener">Abrir em página própria ↗</a></span></div><iframe id="memoFrame" title="Jogos memoráveis desde 2003" loading="lazy"></iframe></div>
-<div id="probApp">
-<div class="cmpHead"><h2>O Brasileirão tem um problema</h2><p>O episódio anterior em 6 números. Os clubes tratam o Brasileirão como o campeonato que dá para poupar.</p></div>
-<div class="probG">
-<div class="pc"><b>quase 4x</b><span>mais times poupados que na Premier</span><i>4,6% x 1,2% dos jogos, de 2024 a 2026</i></div>
-<div class="pc"><b>1 em 8</b><span>poupa antes de jogo de Copa do Brasil</span><i>Inglaterra: 0 de 92 antes da FA Cup</i></div>
-<div class="pc"><b>15 de 24</b><span>títulos decididos antes da última rodada</span><i>pontos corridos, de 2003 a 2026</i></div>
-<div class="pc"><b>23%</b><span>de quem volta da seleção começa o jogo seguinte</span><i>em jogo normal, 73% (desde 2015)</i></div>
-<div class="pc"><b>−11%</b><span>de público sem o Flamengo em casa desde 2023</span><i>Flamengo em casa: +7%</i></div>
-<div class="pc cf"><b>8 de 38</b><span>rodadas de 2027 já nascem em conflito</span><i>pelo calendário da CBF</i></div>
-</div>
-<p class="miud">Poupado: 5 ou mais titulares fora, sem lesão ou suspensão. Fonte: Sofascore, CBF e borderôs; contas do canal.</p>
-<div class="cmpBtns"><button class="btn" onclick="document.querySelector('#tabsF .tab[data-f=\'18\']').click();scrollTo(0,0)">As ideias: Formato 1</button><button class="btn" onclick="document.querySelector('#tabsF .tab[data-f=\'c\']').click();scrollTo(0,0)">Formato 2</button><button class="btn sec" onclick="calK='pdf';document.querySelector('#tabsF .tab[data-f=\'k\']').click();scrollTo(0,0)">Ver o calendário de 2027</button></div>
-</div>
 <div id="cmpApp" class="oculto">
 <div class="cmpHead"><h2>Hoje x as ideias</h2><p>O que cada formato ganha e o que cada um custa. <b>Verde</b>: melhor proposta.</p></div>
 <div class="cmpWrap"><table class="cmpT">
@@ -526,7 +508,7 @@ const esc=(c,t=22)=>`<img class="esc" src="esc/${slug(c)}.${EXT[c]||'png'}" alt=
 const curto={'Athletico-PR':'Athletico','Internacional':'Inter'};
 const nm=c=>curto[c]||c;
 const $=s=>document.querySelector(s);
-let formato='p',modo='sim',comClassicos=false,soReais=false,seed=Date.now()%100000;
+let formato='k',modo='sim',comClassicos=false,soReais=false,seed=Date.now()%100000;
 const ultSim={};const cacheMC={};
 const EU={18:null,24:null};
 const ZONAS={18:[[1,2,'#00AB48','1º e 2º: folga nas quartas · Libertadores'],[3,6,'#16DE37','3º ao 6º: quartas · Libertadores'],[7,14,'#cfcbd6','7º ao 14º: sem calendário após a 1ª fase'],[15,16,'#e88a1a','15º x 16º: duelo da queda'],[17,18,'#c2281e','17º e 18º: caem']],
@@ -843,8 +825,8 @@ let calK='pdf';
 const CAT={bra:'Brasileirão',mm:'Brasileirão: mata-mata',quad:'Quadrangulares',cdb:'Copa do Brasil',conm:'Libertadores, Sul-Americana e Recopa',inter:'Copa Intercontinental da Fifa',fifa:'Data Fifa',copa:'Copa do Mundo feminina',est:'Estaduais e Supercopa',out:'Carnaval',alt:'Data alternativa do mata-mata'};
 const PRI=['mm','bra','cdb','conm','inter','fifa','copa','est','out','alt'];
 const MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
-function blocoCal(k){const r=CALK.f[k][1];return `<div class="bloco"><h2>O calendário em 2027</h2><div class="calRes">${r.linhas.map(l=>`<p>${l}</p>`).join('')}</div><button class="btn sec" onclick="abreCal('${k}')">Ver no Calendário 2027</button></div>`}
-function abreCal(k){calK=k;document.querySelector('#tabsF .tab[data-f="k"]').click();scrollTo(0,0)}
+function blocoCal(k){const r=CALK.f[k][1];return `<div class="bloco"><h2>O calendário em 2027</h2><div class="calRes">${r.linhas.map(l=>`<p>${l}</p>`).join('')}</div><button class="btn sec" onclick="abreCal('${k}')">Ver o calendário de 2027 deste formato</button></div>`}
+function abreCal(k){if(k==='18'||k==='c'){document.querySelector(`#tabsF .tab[data-f="${k}"]`).click();modo='cal';tudo()}else{document.querySelector('#tabsF .tab[data-f="k"]').click()}scrollTo(0,0)}
 function eventosDia(iso){return (CALK.f[calK][0][iso]||[]).concat(CALK.base[iso]||[])}
 function renderK(){
   $('#info').textContent='';document.querySelectorAll('#ctlK button').forEach(x=>x.classList.toggle('on',x.dataset.k===calK));
@@ -967,12 +949,15 @@ function carregaMemo(){
 
 /* ---------------- controles ---------------- */
 function tudo(){
-  const XO=formato==='x',ME=formato==='m',PR=formato==='p';$('#cmpApp').classList.toggle('oculto',!XO);$('#probApp').classList.toggle('oculto',!PR);$('#memoApp').classList.toggle('oculto',!ME);$('#detComo').classList.toggle('oculto',XO||ME||PR);if(ME)carregaMemo();const MO=XO||ME||PR;$('#app').classList.toggle('oculto',MO);document.querySelector('.barra').classList.toggle('oculto',MO);
+  const XO=formato==='x',ME=formato==='m';$('#cmpApp').classList.toggle('oculto',!XO);$('#memoApp').classList.toggle('oculto',!ME);$('#detComo').classList.toggle('oculto',XO||ME);if(ME)carregaMemo();const MO=XO||ME;$('#app').classList.toggle('oculto',MO);document.querySelector('.barra').classList.toggle('oculto',MO);
   if(MO){['#tabsM','#detJogos'].forEach(x=>$(x).classList.add('oculto'));$('#mc').parentElement.classList.add('oculto');return}
-  const K=formato==='k';$('#ctlK').classList.toggle('oculto',!K);
-  if(K){['#tabsM','#ctlH','#op24','#op18','#ctlSim','#ctlEu','#detJogos'].forEach(x=>$(x).classList.add('oculto'));$('#mc').parentElement.classList.add('oculto');renderK();return}
-  const H=formato==='h',C=formato==='c';if(C)modo='sim';document.querySelectorAll('#tabsM .tab').forEach(x=>x.classList.toggle('on',x.dataset.m===modo));
-  $('#tabsM').classList.toggle('oculto',H||C);$('#ctlH').classList.toggle('oculto',!H);
+  const K=formato==='k';$('#ctlK').classList.add('oculto');
+  if(K){calK='pdf';['#tabsM','#ctlH','#op24','#op18','#ctlSim','#ctlEu','#detJogos'].forEach(x=>$(x).classList.add('oculto'));$('#mc').parentElement.classList.add('oculto');renderK();return}
+  const H=formato==='h',C=formato==='c';if(C&&modo==='eu')modo='sim';if(formato===24&&modo==='cal')modo='sim';document.querySelectorAll('#tabsM .tab').forEach(x=>x.classList.toggle('on',x.dataset.m===modo));
+  $('#tabsM').classList.toggle('oculto',H);document.querySelector('#tabsM [data-m="eu"]').classList.toggle('oculto',C);
+  $('#tabCal').classList.toggle('oculto',formato!==18&&!C);$('#tabCal').textContent=formato===18?'Calendário · 37 datas':'Calendário · 34 datas';
+  if(!H&&modo==='cal'){['#ctlH','#op24','#op18','#ctlSim','#ctlEu','#detJogos','#detComo'].forEach(x=>$(x).classList.add('oculto'));$('#mc').parentElement.classList.add('oculto');calK=C?'c':'18';$('#info').textContent='';renderPDF();return}
+  $('#detComo').classList.remove('oculto');$('#ctlH').classList.toggle('oculto',!H);
   $('#op24').classList.toggle('oculto',H||formato!==24||modo!=='sim');
   $('#op18').classList.toggle('oculto',formato!==18||!D.restantes18.length);
   $('#ctlSim').classList.toggle('oculto',H||modo!=='sim');$('#ctlEu').classList.toggle('oculto',H||modo!=='eu');
@@ -981,7 +966,7 @@ function tudo(){
   if(H){$('#info').textContent='';renderH();return}
   if(modo==='sim')renderSim();else renderEu();
 }
-document.querySelectorAll('#tabsF .tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabsF .tab').forEach(x=>x.classList.toggle('on',x===b));formato=['h','c','k','m','x','p'].includes(b.dataset.f)?b.dataset.f:+b.dataset.f;tudo();if(!['h','k','m','x','p'].includes(formato))renderMC()});
+document.querySelectorAll('#tabsF .tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabsF .tab').forEach(x=>x.classList.toggle('on',x===b));if(modo==='cal')modo='sim';formato=['h','c','k','m','x','p'].includes(b.dataset.f)?b.dataset.f:+b.dataset.f;tudo();if(!['h','k','m','x','p'].includes(formato))renderMC()});
 document.querySelectorAll('#tabsM .tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabsM .tab').forEach(x=>x.classList.toggle('on',x===b));modo=b.dataset.m;tudo()});
 document.querySelectorAll('#op24 button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#op24 button').forEach(x=>x.classList.toggle('on',x===b));comClassicos=b.dataset.c==='1';tudo();renderMC()});
 document.querySelectorAll('#op18 button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#op18 button').forEach(x=>x.classList.toggle('on',x===b));soReais=b.dataset.r==='1';renderSim()});
