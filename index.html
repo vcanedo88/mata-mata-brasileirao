@@ -239,7 +239,7 @@ table.pdf td[data-t]{cursor:pointer}
 /* aba Jogos memoráveis */
 #memoApp .memoTopo{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:14px 0 10px}
 #memoApp h2{margin:0}
-#memoFrame{width:100%;border:0;display:block;min-height:900px}
+#memoFrame{width:100%;border:0;border-top:1px solid var(--linha);display:block;min-height:640px}
 </style>
 </head>
 <body>
@@ -279,7 +279,7 @@ table.pdf td[data-t]{cursor:pointer}
   <span class="miud" id="info"></span>
 </div>
 <div id="app"></div>
-<div id="memoApp" class="oculto"><div class="memoTopo"><h2>Jogos memoráveis desde 2003</h2><span class="miud">139 jogos de clubes brasileiros, de pontos corridos e de mata-mata. Monte o seu top-10 e gere a imagem. <a href="https://vcanedo88.github.io/jogos-memoraveis/" target="_blank" rel="noopener">Abrir em página própria ↗</a></span></div><iframe id="memoFrame" title="Jogos memoráveis desde 2003" loading="lazy"></iframe></div>
+<div id="memoApp" class="oculto"><div class="memoTopo"><h2>Jogos memoráveis desde 2003</h2><span class="miud">Apenas jogos de clubes brasileiros no Brasileirão, na Copa do Brasil, na Libertadores e no Mundial. <a href="https://vcanedo88.github.io/jogos-memoraveis/" target="_blank" rel="noopener">Abrir em página própria ↗</a></span></div><iframe id="memoFrame" title="Jogos memoráveis desde 2003" loading="lazy"></iframe></div>
 <div id="cmpApp" class="oculto">
 <div class="cmpHead"><h2>Hoje x os dois formatos</h2><p>O que cada formato ganha e o que cada um custa. <b>Verde</b>: melhor proposta.</p></div>
 <div class="cmpWrap"><table class="cmpT">
@@ -851,8 +851,7 @@ function carregaMemo(){
   f.addEventListener('load',()=>{
     try{const d=f.contentDocument;if(!d)throw 0;
       const st=d.createElement('style');st.textContent='header.topo,.casca>svg.escanteio,footer.rodape{display:none!important}main{padding-top:0!important}';d.head.appendChild(st);
-      const ajusta=()=>{f.style.height=Math.max(900,d.documentElement.scrollHeight)+'px'};ajusta();
-      new ResizeObserver(ajusta).observe(d.body);
+      const ajusta=()=>{f.style.height=Math.max(640,innerHeight-16)+'px'};ajusta();addEventListener('resize',ajusta);
     }catch(e){f.style.height='2400px'}
   });
   f.src=url;
