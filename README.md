@@ -1,3 +1,3 @@
 # Mata-mata no Brasileirão
 
-Formatos sugeridos para o Brasileirão (18 e 20 clubes), comparação com o formato atual, calendário 2027 (o da CBF completo, clicável por competição, e as propostas), simulador do campeão no mata-mata desde 2003 e os jogos memoráveis desde 2003. Canal do Canedo.
+Abas, na ordem do vídeo: Calendário 2027 (o da CBF, clicável por competição) › Formato 1 · 18 clubes (simulação, monte a sua e o calendário de 2027 com 37 datas) › Formato 2 · 20 clubes (simulação e o calendário de 2027 com 34 datas) › Hoje x ideias › Simule desde 2003 › Jogos memoráveis. Canal do Canedo.
