@@ -590,9 +590,17 @@ function renderSim(){
   if(formato==='c'){renderConf();ligaPK();return}
   const rng=criaRng(seed);$('#info').textContent='Simulação nº '+seed;let h='';
   if(formato===18){
-    const r=simula18(D,rng,PK);ultSim[18]=r;const pos=r.pos;const c=r.chave;
+    const r=simula18(D,rng,PK);ultSim[18]=r;const pos=r.pos;const c0=r.chave;
+    const vis=(j,k,rd)=>j&&(ETAPA>rd||PK[k]===j.vencedor)?j:null,W=j=>j?j.vencedor:null;
+    const qv=c0.quartas.map((j,i)=>vis(j,'q'+i,0));const okQ=qv.every(Boolean);
+    const sv=c0.semis.map((j,i)=>okQ?vis(j,'s'+i,1):null);
+    const fT=sv[0]&&sv[1]?[c0.final[0].A,c0.final[0].B]:[W(sv[0]),W(sv[1])];const fv=fT[0]&&fT[1]?vis(c0.final[0],'f',2):null;
+    const dv=vis(r.duelo,'d',1);
+    const c={quartas:c0.quartas.map((j,i)=>qv[i]||{A:j.A,B:j.B}),semis:c0.semis.map((j,i)=>sv[i]||(okQ?{A:j.A,B:j.B}:{A:r.tab[i].clube,B:null})),final:[fv||{A:fT[0],B:fT[1]}]};
+    const prox=!qv.every(Boolean)?0:!sv.every(Boolean)?1:!fv?2:3;
+    const reb18=[r.rebaixados[0],r.rebaixados[1],dv?r.rebaixados[2]:null];
     const tab=soReais?tabela(D.A18,D.jogados18):r.tab;
-    h+=resumoHTML(r.campeao,r.vice,pos,r.rebaixados,3,r.semCalendario,`${pos[r.rebaixados[2]]}º caiu no duelo da queda`,CALK.fer['18']+' (dia seguinte ao último jogo da 1ª fase)');
+    h+=resumoHTML(fv?r.campeao:null,fv?r.vice:null,pos,reb18,3,r.semCalendario,dv?`${pos[r.rebaixados[2]]}º caiu no duelo da queda`:'15º x 16º: duelo da queda a definir',CALK.fer['18']+' (dia seguinte ao último jogo da 1ª fase)');
     const simC={};D.restantes18.forEach(([a,b])=>{simC[a]=(simC[a]||0)+1;simC[b]=(simC[b]||0)+1});
     const completos=D.A18.filter(t=>!simC[t]);
     const listaSim=soReais?D.restantes18.map(([a,b,rd])=>`<div><span class="miud">${rd}ª</span> ${esc(a,18)}${nm(a)} <b>x</b> ${nm(b)}${esc(b,18)}</div>`).join(''):r.restantes.map(([a,b,x,y],k)=>`<div><span class="miud">${D.restantes18[k][2]}ª</span> ${esc(a,18)}${nm(a)} <b>${x} x ${y}</b> ${nm(b)}${esc(b,18)}</div>`).join('');
@@ -600,10 +608,11 @@ function renderSim(){
       <p class="miud"><b>Já completaram os 34 jogos reais (${completos.length}):</b> ${completos.join(', ')||'nenhum'}. <b>Têm jogos simulados (${D.A18.length-completos.length}):</b> ${D.A18.filter(t=>simC[t]).map(t=>`${t} (${simC[t]})`).join(', ')}.</p></div>`;
     h+=`<div class="grid"><div><h2>${temp==='26'?'1ª fase real · os 18 de 2026 (sem '+esc('Remo',22)+esc('Chapecoense',22)+')':'1ª fase simulada · os 18 de 2027'}</h2>${htmlTabela(tab,18,null)}<p class="miud">${temp==='26'?'Os 34 jogos de cada clube são os resultados reais do Brasileirão 2026, com Botafogo e Internacional. Os jogos contra Remo e Chapecoense não contam. Só o mata-mata e o duelo da queda são simulados.':'Turno e returno entre os 18 de 2027: os 16 da Série A 2026 que não caíram, mais Novorizontino e Juventude, campeão e vice da Série B. Todos os 306 jogos são simulados.'}</p>${blocoSim}</div><div>
     <h2>Mata-mata do título · jogos únicos</h2><div class="chave">
-    ${col('Quartas',folga(r.tab[0].clube,pos)+cartao(c.quartas[0].A,c.quartas[0].B,pos,c.quartas[0],'q0')+cartao(c.quartas[1].A,c.quartas[1].B,pos,c.quartas[1],'q1')+folga(r.tab[1].clube,pos))}
-    ${col('Semifinais',c.semis.map((j,i)=>cartao(j.A,j.B,pos,j,'s'+i)).join(''))}${col('Final',cartao(c.final[0].A,c.final[0].B,pos,c.final[0],'f'))}</div>${dicaPK()}
+    ${col('Quartas',folga(r.tab[0].clube,pos)+cartao(c.quartas[0].A,c.quartas[0].B,pos,qv[0],'q0')+cartao(c.quartas[1].A,c.quartas[1].B,pos,qv[1],'q1')+folga(r.tab[1].clube,pos))}
+    ${col('Semifinais',c.semis.map((j,i)=>cartao(j.A,j.B,pos,sv[i],j.A&&j.B?'s'+i:null)).join(''))}${col('Final',cartao(c.final[0].A,c.final[0].B,pos,fv,c.final[0].A&&c.final[0].B?'f':null))}</div>
+    <div class="passo">${prox<3?`<button class="btn" onclick="ETAPA=${prox+1};renderSim()">Simular ${['as quartas','as semifinais','a final'][prox]}</button><button class="btn sec" onclick="ETAPA=3;renderSim()">Simular até o fim</button>`:`<button class="btn sec" onclick="ETAPA=0;PK={};renderSim()">Voltar às quartas</button>`}</div>${dicaPK()}
     <p class="miud">Escudo apagado = eliminado. Nas semis, o 1º pega o pior que avançar. Os 6 têm vaga na Libertadores.</p>
-    <div class="bloco"><h2>Duelo da queda · 15º x 16º (ida e volta)</h2><div style="max-width:220px">${cartao(r.duelo.A,r.duelo.B,pos,r.duelo,'d')}</div><p class="miud">Nas datas do mata-mata do título. Mando e empate para o 15º; quem perde cai. Se a vaga da Sul-Americana chegar ao 15º, o duelo também vale a vaga.</p></div>
+    <div class="bloco"><h2>Duelo da queda · 15º x 16º (ida e volta)</h2><div style="max-width:220px">${cartao(r.duelo.A,r.duelo.B,pos,dv,'d')}</div><p class="miud">Nas datas do mata-mata do título: o resultado sai junto com as semifinais (ida nas quartas, volta nas semis). Mando e empate para o 15º; quem perde cai. Se a vaga da Sul-Americana chegar ao 15º, o duelo também vale a vaga.</p></div>
     </div></div>`;
     $('#detTit').textContent=temp==='26'?'Os 306 jogos reais da 1ª fase (Brasileirão 2026)':'Os 306 jogos simulados da 1ª fase';
     $('#jogos').innerHTML='<div class="rod">'+(temp==='26'?D.jogados18:r.restantes).map(([a,b,x,y])=>`<div>${esc(a,18)}${nm(a)} <b>${x} x ${y}</b> ${nm(b)}${esc(b,18)}</div>`).join('')+'</div>';
