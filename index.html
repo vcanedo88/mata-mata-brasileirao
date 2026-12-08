@@ -310,7 +310,7 @@ table.pdf td[data-t]{cursor:pointer}
   
 </div>
 <div class="barra">
-  <span class="seg modoSeg" id="tabsM"><button class="tab" data-m="res" id="tabRes">Resumo</button><button class="tab" data-m="cal" id="tabCal">Calendário</button><button class="tab on" data-m="sim">Simulação</button></span>
+  <span class="seg modoSeg" id="tabsM"><button class="tab" data-m="res" id="tabRes">Resumo</button><button class="tab on" data-m="sim">Simulação</button><button class="tab" data-m="cal" id="tabCal">Calendário</button></span>
   <span id="ctlSim" style="display:contents">
     <span class="seg" id="opTemp"><button data-t="26" class="on">2026 · jogos reais</button><button data-t="27">2027 · novos clubes</button></span>
     <button class="btn" id="rodar">Simular de novo</button>
@@ -864,7 +864,7 @@ function renderRes(k){
   h+=`<div class="grid"><div>${diag}<h2${k==='c'?' style="display:none"':''}>Quem vai para onde</h2><div class="zonas"${k==='c'?' style="display:none"':''}>${ZONAS[k].map(([a,b,cor,t])=>{const i=t.indexOf(':');return `<div class="zn"><span class="zc" style="background:${cor};color:${['#cfcbd6','#16DE37'].includes(cor)?'#1a1a1a':'#fff'}">${t.slice(0,i)}</span><span>${t.slice(i+1).trim()}</span></div>`}).join('')}</div></div>
   <div><h2>O ano de 2027 neste formato</h2><div class="resL">${R.linhas.map(([a,b])=>`<p><b>${a}:</b> ${b}</p>`).join('')}</div>
   <div class="resC"><span><b class="vm">${nConf}</b> rodadas em conflito <span class="miud">(CBF: 8)</span></span><span><b>${Q.mid}</b> no meio da semana <span class="miud">(CBF: 15)</span></span></div>
-  <div class="cmpBtns"><button class="btn" onclick="modo='cal';tudo();scrollTo(0,0)">Ver o calendário</button><button class="btn sec" onclick="modo='sim';tudo();renderMC();scrollTo(0,0)">Simular</button></div></div></div>`;
+  <div class="cmpBtns"><button class="btn" onclick="modo='sim';tudo();renderMC();scrollTo(0,0)">Simular</button><button class="btn sec" onclick="modo='cal';tudo();scrollTo(0,0)">Ver o calendário</button></div></div></div>`;
   $('#app').innerHTML=h;
 }
 function blocoCal(k){const r=CALK.f[k][1];return `<div class="bloco"><h2>O calendário em 2027</h2><div class="calRes">${r.linhas.map(l=>`<p>${l}</p>`).join('')}</div><button class="btn sec" onclick="abreCal('${k}')">Ver o calendário de 2027 deste formato</button></div>`}
