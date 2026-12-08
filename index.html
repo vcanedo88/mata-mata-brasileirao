@@ -980,7 +980,7 @@ function renderPDF(){
 /* ---------------- JOGOS MEMORÁVEIS (site próprio, mesma origem) ---------------- */
 function carregaMemo(){
   const f=$('#memoFrame');if(f.dataset.ok)return;f.dataset.ok=1;
-  const url=(location.hostname.endsWith('github.io')||location.hostname==='localhost')?'/jogos-memoraveis/':'https://vcanedo88.github.io/jogos-memoraveis/';const MEMO_V='6052671';
+  const url=(location.hostname.endsWith('github.io')||location.hostname==='localhost')?'/jogos-memoraveis/':'https://vcanedo88.github.io/jogos-memoraveis/';const MEMO_V='85ac7e9';
   f.addEventListener('load',()=>{
     try{const d=f.contentDocument;if(!d)throw 0;
       const st=d.createElement('style');st.textContent='header.topo,.casca>svg.escanteio,footer.rodape{display:none!important}main{padding-top:0!important}';d.head.appendChild(st);
